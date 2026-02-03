@@ -1,0 +1,128 @@
+:root {
+    --primary: #ffcc00;
+    --secondary: #ff6b6b;
+    --dark: #2d3436;
+    --bg: #f0f8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg);
+    overflow-x: hidden;
+}
+
+h1, h2, .logo {
+    font-family: 'Fredoka One', cursive;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.8rem;
+    color: var(--secondary);
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li { margin-left: 20px; }
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--secondary); }
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #ffcc00 0%, #ff6b6b 100%);
+    color: white;
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+.cta-btn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    background: var(--dark);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Fredoka One';
+    transition: transform 0.2s;
+}
+
+/* Character Grid (RESPONSIVE) */
+.container { padding: 50px 10%; }
+
+.section-title { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--dark); }
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.char-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-bottom: 5px solid #ddd;
+}
+
+.char-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.img-box {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* Media Responsiveness */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Simplified for mobile */
+    .hero h1 { font-size: 2rem; }
+    .container { padding: 30px 5%; }
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.bounce { animation: bounce 2s infinite; }
